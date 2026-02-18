@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesan Kiyowo untuk W</title>
+<style>
+body, html {
+  margin:0; padding:0; height:100%;
+  font-family:'Times New Roman', Times, serif;
+  background:#87CEEB;
+  display:flex; justify-content:center; align-items:center;
+}
+.container {
+  background:#fff;
+  width:90%; max-width:500px;
+  padding:25px;
+  border-radius:25px;
+  box-shadow:0 0 25px rgba(0,0,0,0.2);
+  text-align:center;
+  position:relative;
+}
+h1 {
+  color:#333; font-size:1.2em; line-height:1.5em;
+  margin-bottom:20px;
+  word-wrap: break-word;
+}
+input[type="text"], textarea {
+  width:80%;
+  padding:10px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  margin-bottom:15px;
+  font-family:'Times New Roman', Times, serif;
+  font-size:16px;
+}
+button {
+  background:#FF69B4;
+  color:white;
+  padding:12px 20px;
+  margin:8px;
+  border:none; border-radius:12px;
+  cursor:pointer; font-size:16px;
+  transition: transform 0.2s, background 0.2s;
+}
+button:hover {
+  background:#ff85c1;
+  transform: scale(1.1) rotate(-2deg);
+}
+.slide {display:none; animation:fadeIn 0.5s ease;}
+.slide.active {display:block;}
+@keyframes fadeIn {from{opacity:0;} to{opacity:1;}}
+a {
+  text-decoration:none; color:white; 
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- Slide 1 - Intro -->
+<div class="slide active" id="slide1">
+  <h1>Ada hal yang mau tajah bilang ke w tapi tajah ga mau ngetiknya di room chat?<br>Kalau ada ketik aja disini yaa.. terimakasih 💖</h1>
+  <button onclick="goSlide('slide2')">Tulis Pesan ✨</button>
+</div>
+
+<!-- Slide 2 - Input Pesan -->
+<div class="slide" id="slide2">
+  <h1>Tulis pesannya di bawah ya 😆</h1>
+  <textarea id="userMessage" rows="5" placeholder="Tulis pesanmu disini..."></textarea><br>
+  <button onclick="submitMessage()">Submit 💌</button>
+  <button onclick="goSlide('slide1')">Balik ke sebelumnya</button>
+</div>
+
+<!-- Slide 3 - Penutup -->
+<div class="slide" id="slide3">
+  <h1>Terimakasih sudah menyampaikan teks indah ini hehe 💕</h1>
+  <p id="displayMessage" style="margin-top:15px; font-weight:bold; color:#ff3399;"></p>
+  <button onclick="goSlide('slide2')">Tulis Lagi ✨</button>
+  <button onclick="goSlide('slide1')">Mulai Lagi 🌸</button><br>
+  <a href="https://forms.gle/https://forms.gle/hFTz47QpK52rNa2t6" target="_blank">
+    <button>Kirim via Google Form 💌</button>
+  </a>
+</div>
+
+</div>
+
+<script>
+function goSlide(slideId){
+  const slides = document.querySelectorAll('.slide');
+  slides.forEach(s => s.classList.remove('active'));
+  document.getElementById(slideId).classList.add('active');
+}
+
+function submitMessage(){
+  const msg = document.getElementById('userMessage').value.trim();
+  if(msg === ""){
+    alert("Jangan kosong yaa 😅");
+    return;
+  }
+  document.getElementById('displayMessage').innerText = msg;
+  document.getElementById('userMessage').value = "";
+  goSlide('slide3');
+}
+</script>
+
+</body>
+</html>
